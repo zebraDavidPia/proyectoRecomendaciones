@@ -1,0 +1,29 @@
+.star-rating {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    &__star {
+        background: none;
+        border: none;
+        font-size: 20px;
+        color: var(--text-muted);
+        padding: 0;
+        cursor: pointer;
+        transition: color 0.15s;
+
+        &.filled {
+            color: var(--gold);
+        }
+
+        &:disabled {
+            cursor: default;
+        }
+    }
+
+    &__value {
+        margin-left: 8px;
+        font-size: 14px;
+        color: var(--text-secondary);
+    }
+}

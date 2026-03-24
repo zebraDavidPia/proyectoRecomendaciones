@@ -1,0 +1,26 @@
+<nav class="navbar">
+    <div class="navbar__container container">
+        <a routerLink="/" class="navbar__logo">
+            <span class="navbar__logo-icon material-icons">movie</span>
+            <span class="navbar__logo-text">CineMatch</span>
+        </a>
+
+        <div class="navbar__links">
+            <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Inicio</a>
+            <a routerLink="/search" routerLinkActive="active">Buscar</a>
+            @if (auth.isLoggedIn()) {
+            <a routerLink="/playlists" routerLinkActive="active">Mis Listas</a>
+            <a routerLink="/profile" routerLinkActive="active">Perfil</a>
+            }
+        </div>
+
+        <div class="navbar__actions">
+            @if (auth.isLoggedIn()) {
+            <span class="navbar__user">{{ auth.currentUser()?.username }}</span>
+            <button class="btn btn-secondary" (click)="auth.logout()">Salir</button>
+            } @else {
+            <a routerLink="/login" class="btn btn-primary">Iniciar Sesión</a>
+            }
+        </div>
+    </div>
+</nav>

@@ -1,0 +1,171 @@
+@if (movie(); as m) {
+<!-- Hero Backdrop -->
+<section class="hero-detail" [style.background-image]="'url(' + movieService.getBackdropUrl(m.backdrop_path) + ')'">
+    <div class="hero-detail__overlay">
+        <div class="hero-detail__content container">
+            <img class="hero-detail__poster" [src]="movieService.getPosterUrl(m.poster_path, 'w500')"
+                [alt]="displayTitle()" (error)="$any($event.target).src='assets/no-poster.svg'" />
+            <div class="hero-detail__info">
+                <h1>{{ displayTitle() }}</h1>
+                @if (m.tagline) {
+                <p class="tagline">{{ m.tagline }}</p>
+                }
+
+                <div class="meta">
+                    <span>{{ getYear() }}</span>
+                    @if (m.runtime) { <span>{{ m.runtime }} min</span> }
+                    @if (m.number_of_seasons) { <span>{{ m.number_of_seasons }} temporadas</span> }
+                    <span>★ {{ m.vote_average | number:'1.1-1' }}</span>
+                </div>
+
+                <!-- External Ratings -->
+                @if (m.external_ratings) {
+                <div class="ratings-row">
+                    @if (m.external_ratings.imdb_rating !== 'N/A') {
+                    <span class="rating-badge rating-badge--imdb">
+                        IMDb {{ m.external_ratings.imdb_rating }}
+                    </span>
+                    }
+                    @if (m.external_ratings.rotten_tomatoes !== 'N/A') {
+                    <span class="rating-badge rating-badge--tomato">
+                        🍅 {{ m.external_ratings.rotten_tomatoes }}
+                    </span>
+                    }
+                </div>
+                }
+
+                <!-- Genres -->
+                <div class="genres">
+                    @for (genre of m.genres; track genre.id) {
+                    <span class="genre-tag">{{ genre.name }}</span>
+                    }
+                </div>
+
+                <p class="overview">{{ m.overview }}</p>
+
+                <!-- Actions -->
+                <div class="actions">
+                    @if (trailerUrl()) {
+                    <button class="btn btn-trailer" (click)="openTrailerModal()">
+                        <span class="material-icons">play_circle</span> Ver Trailer
+                    </button>
+                    }
+                    @if (auth.isLoggedIn()) {
+                    <button class="btn btn-primary" (click)="showPlaylistSelector = !showPlaylistSelector">
+                        <span class="material-icons">playlist_add</span> Añadir a lista
+                    </button>
+
+                    @if (showPlaylistSelector) {
+                    <div class="playlist-dropdown">
+                        @for (playlist of playlists(); track playlist.id) {
+                        <button (click)="addToPlaylist(playlist.id)">{{ playlist.name }}</button>
+                        }
+                        @empty {
+                        <p>No tienes listas. Crea una desde "Mis Listas".</p>
+                        }
+                    </div>
+                    }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Cast -->
+@if (m.credits?.cast?.length) {
+<section class="section container">
+    <h2>Reparto</h2>
+    <div class="cast-grid">
+        @for (actor of m.credits!.cast.slice(0, 12); track actor.id) {
+        <div class="cast-card">
+            <img [src]="movieService.getPosterUrl(actor.profile_path, 'w185')" [alt]="actor.name" loading="lazy" />
+            <strong>{{ actor.name }}</strong>
+            <span>{{ actor.character }}</span>
+        </div>
+        }
+    </div>
+</section>
+}
+
+
+
+<!-- Reviews -->
+<section class="section container">
+    <h2>📝 Reviews de Usuarios</h2>
+
+    @if (auth.isLoggedIn()) {
+    <div class="review-form card">
+        <h3>Escribe tu review</h3>
+        <app-star-rating [value]="newReviewRating" (ratingChange)="newReviewRating = $event" />
+        <textarea [(ngModel)]="newReviewComment" placeholder="Comparte tu opinión sobre esta película..."
+            rows="3"></textarea>
+        <button class="btn btn-primary" (click)="submitReview()"
+            [disabled]="!newReviewRating || !newReviewComment.trim()">Publicar Review</button>
+    </div>
+    }
+
+    <div class="reviews-list">
+        @for (review of reviews(); track review.id) {
+        <div class="review-item card">
+            <div class="review-item__header">
+                <strong>{{ review.username }}</strong>
+                <app-star-rating [value]="review.rating" [readonly]="true" [showValue]="false" />
+                <span class="review-item__date">{{ review.created_at | date:'dd/MM/yyyy' }}</span>
+            </div>
+            <p>{{ review.comment }}</p>
+            @if (auth.currentUser()?.id === review.user) {
+            <button class="btn btn-icon" (click)="deleteReview(review.id)">
+                <span class="material-icons">delete</span>
+            </button>
+            }
+        </div>
+        } @empty {
+        <p class="empty-message">Aún no hay reviews. ¡Sé el primero!</p>
+        }
+    </div>
+</section>
+
+<!-- Similar / Recommendations -->
+@if (similar().length) {
+<section class="section container">
+    <h2>Películas Similares</h2>
+    <div class="movie-grid">
+        @for (m of similar(); track m.id) {
+        <app-movie-card [movie]="m" [mediaType]="mediaType()" />
+        }
+    </div>
+</section>
+}
+
+@if (recommendations().length) {
+<section class="section container">
+    <h2>Recomendadas para ti</h2>
+    <div class="movie-grid">
+        @for (m of recommendations(); track m.id) {
+        <app-movie-card [movie]="m" [mediaType]="mediaType()" />
+        }
+    </div>
+</section>
+}
+
+<!-- Trailer Modal -->
+@if (showTrailerModal() && trailerUrl()) {
+<div class="trailer-modal" (click)="closeTrailerModal()">
+    <div class="trailer-modal__content" (click)="$event.stopPropagation()">
+        <button class="trailer-modal__close" (click)="closeTrailerModal()">
+            <span class="material-icons">close</span>
+        </button>
+        <h3>🎬 Trailer</h3>
+        <div class="trailer-container">
+            <iframe [src]="trailerUrl()!" frameborder="0" allowfullscreen
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+        </div>
+    </div>
+</div>
+}
+} @else {
+<div class="loading container">
+    <p>Cargando...</p>
+</div>
+}

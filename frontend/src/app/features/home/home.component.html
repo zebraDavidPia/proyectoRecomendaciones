@@ -1,0 +1,42 @@
+<section class="hero" [style.background-image]="heroBackground()">
+    <div class="hero__overlay">
+        <div class="hero__content container">
+            <h1 class="hero__title">Descubre tu próxima película favorita</h1>
+            <p class="hero__subtitle">
+                Busca, explora y guarda las mejores películas y series.
+                Lee reviews y encuentra recomendaciones personalizadas.
+            </p>
+            <a routerLink="/search" class="btn btn-primary btn-lg">Explorar Ahora</a>
+        </div>
+    </div>
+</section>
+
+<!-- Trending Movies -->
+<section class="section container">
+    <div class="section__header">
+        <h2>🔥 Películas en Tendencia</h2>
+        <div class="section__tabs">
+            <button class="tab" [class.active]="activeTab() === 'movie'" (click)="switchTab('movie')">Películas</button>
+            <button class="tab" [class.active]="activeTab() === 'tv'" (click)="switchTab('tv')">Series</button>
+        </div>
+    </div>
+    <div class="movie-grid">
+        @for (movie of trendingMovies(); track movie.id) {
+        <app-movie-card [movie]="movie" [mediaType]="activeTab()" />
+        } @empty {
+        <p class="empty-message">Cargando tendencias...</p>
+        }
+    </div>
+</section>
+
+<!-- Top Rated -->
+<section class="section container">
+    <h2>⭐ Mejor Valoradas</h2>
+    <div class="movie-grid">
+        @for (movie of topRated(); track movie.id) {
+        <app-movie-card [movie]="movie" [mediaType]="activeTab()" />
+        } @empty {
+        <p class="empty-message">Cargando...</p>
+        }
+    </div>
+</section>

@@ -1,0 +1,60 @@
+<div class="playlists-page container">
+    <div class="page-header">
+        <h1>Mis Listas</h1>
+        <button class="btn btn-primary" (click)="showCreate = !showCreate">
+            <span class="material-icons">add</span> Nueva Lista
+        </button>
+    </div>
+
+    @if (showCreate) {
+    <div class="create-form card">
+        <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" [(ngModel)]="newName" placeholder="Ej: Mis favoritas" />
+        </div>
+        <div class="form-group">
+            <label>Descripción (opcional)</label>
+            <input type="text" [(ngModel)]="newDescription" />
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label>Tipo</label>
+                <select [(ngModel)]="newType">
+                    <option value="custom">Personalizada</option>
+                    <option value="top10">Top 10</option>
+                    <option value="watchlist">Por ver</option>
+                </select>
+            </div>
+            <label class="checkbox-label">
+                <input type="checkbox" [(ngModel)]="newPublic" /> Pública
+            </label>
+        </div>
+        <button class="btn btn-primary" (click)="createPlaylist()" [disabled]="!newName.trim()">
+            Crear Lista
+        </button>
+    </div>
+    }
+
+    <div class="playlists-grid">
+        @for (playlist of playlists(); track playlist.id) {
+        <a [routerLink]="['/playlists', playlist.id]" class="playlist-card card">
+            <div class="playlist-card__type">{{ getTypeLabel(playlist.playlist_type) }}</div>
+            <h3>{{ playlist.name }}</h3>
+            @if (playlist.description) {
+            <p class="playlist-card__desc">{{ playlist.description }}</p>
+            }
+            <div class="playlist-card__meta">
+                <span>{{ playlist.item_count }} elementos</span>
+                @if (playlist.is_public) {
+                <span class="playlist-card__public">Pública</span>
+                }
+            </div>
+            <button class="btn btn-icon delete-btn" (click)="deletePlaylist($event, playlist.id)">
+                <span class="material-icons">delete</span>
+            </button>
+        </a>
+        } @empty {
+        <p class="empty-message">No tienes listas aún. ¡Crea tu primera lista!</p>
+        }
+    </div>
+</div>

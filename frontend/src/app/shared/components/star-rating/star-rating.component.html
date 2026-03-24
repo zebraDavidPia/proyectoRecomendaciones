@@ -1,0 +1,12 @@
+<div class="star-rating">
+    @for (star of stars; track star) {
+    <button class="star-rating__star" [class.filled]="star <= (hoveredStar || value())"
+        (mouseenter)="hoveredStar = star" (mouseleave)="hoveredStar = 0" (click)="selectRating(star)"
+        [disabled]="readonly()">
+        ★
+    </button>
+    }
+    @if (showValue()) {
+    <span class="star-rating__value">{{ value() }}/10</span>
+    }
+</div>

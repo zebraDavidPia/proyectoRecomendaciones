@@ -1,0 +1,87 @@
+.hero {
+    height: 500px;
+    background-size: cover;
+    background-position: center top;
+    margin-top: -64px;
+
+    &__overlay {
+        height: 100%;
+        background: linear-gradient(to right, rgba(20, 20, 20, 0.95) 40%, rgba(20, 20, 20, 0.4));
+        display: flex;
+        align-items: center;
+    }
+
+    &__content {
+        max-width: 600px;
+    }
+
+    &__title {
+        font-size: 42px;
+        font-weight: 700;
+        margin-bottom: 16px;
+        line-height: 1.1;
+    }
+
+    &__subtitle {
+        font-size: 16px;
+        color: var(--text-secondary);
+        margin-bottom: 24px;
+        line-height: 1.5;
+    }
+}
+
+.btn-lg {
+    padding: 14px 32px;
+    font-size: 16px;
+}
+
+.section {
+    padding: 48px 24px;
+
+    &__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 24px;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    &__tabs {
+        display: flex;
+        gap: 8px;
+    }
+
+    h2 {
+        font-size: 24px;
+    }
+}
+
+.tab {
+    padding: 8px 16px;
+    border: 1px solid var(--text-muted);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 13px;
+    transition: all 0.2s;
+
+    &.active {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: white;
+    }
+}
+
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 40px;
+}

@@ -1,0 +1,74 @@
+<div class="search-page container">
+    <h1>Buscar Películas y Series</h1>
+
+    <!-- Search bar -->
+    <div class="search-bar">
+        <span class="material-icons search-bar__icon">search</span>
+        <input type="text" placeholder="Buscar por título..." [(ngModel)]="searchQuery"
+            (keyup.enter)="performSearch()" />
+        <button class="btn btn-primary" (click)="performSearch()">Buscar</button>
+    </div>
+
+    <!-- Filters -->
+    <div class="filters">
+        <div class="filters__group">
+            <label>Tipo</label>
+            <select [(ngModel)]="mediaType" (change)="applyFilters()">
+                <option value="movie">Películas</option>
+                <option value="tv">Series</option>
+            </select>
+        </div>
+
+        <div class="filters__group">
+            <label>Género</label>
+            <select [(ngModel)]="selectedGenre" (change)="applyFilters()">
+                <option [ngValue]="null">Todos</option>
+                @for (genre of genres(); track genre.id) {
+                <option [ngValue]="genre.id">{{ genre.name }}</option>
+                }
+            </select>
+        </div>
+
+        <div class="filters__group">
+            <label>Año</label>
+            <input type="number" placeholder="Ej: 2024" [(ngModel)]="selectedYear" (change)="applyFilters()" min="1900"
+                max="2030" />
+        </div>
+
+        <div class="filters__group">
+            <label>Ordenar por</label>
+            <select [(ngModel)]="sortBy" (change)="applyFilters()">
+                <option value="popularity.desc">Popularidad</option>
+                <option value="vote_average.desc">Mejor valoradas</option>
+                <option value="primary_release_date.desc">Más recientes</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <div class="results">
+        <div class="movie-grid">
+            @for (movie of results(); track movie.id) {
+            <app-movie-card [movie]="movie" [mediaType]="mediaType" />
+            } @empty {
+            @if (hasSearched()) {
+            <p class="empty-message">No se encontraron resultados.</p>
+            } @else {
+            <p class="empty-message">Cargando películas y series...</p>
+            }
+            }
+        </div>
+
+        @if (totalPages() > 1) {
+        <div class="pagination">
+            <button class="btn btn-secondary" [disabled]="currentPage() <= 1"
+                (click)="changePage(currentPage() - 1)">Anterior</button>
+            <span class="pagination__info">
+                Página {{ currentPage() }} de {{ totalPages() }}
+            </span>
+            <button class="btn btn-secondary" [disabled]="currentPage() >= totalPages()"
+                (click)="changePage(currentPage() + 1)">Siguiente</button>
+        </div>
+        }
+    </div>
+</div>

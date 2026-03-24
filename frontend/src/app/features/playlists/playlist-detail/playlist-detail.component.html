@@ -1,0 +1,40 @@
+@if (playlist(); as p) {
+<div class="playlist-detail container">
+    <div class="playlist-detail__header">
+        <div>
+            <a routerLink="/playlists" class="back-link">← Volver a Mis Listas</a>
+            <h1>{{ p.name }}</h1>
+            @if (p.description) {
+            <p class="description">{{ p.description }}</p>
+            }
+        </div>
+    </div>
+
+    <div class="items-list">
+        @for (item of p.items; track item.id) {
+        <div class="item-card card">
+            <a [routerLink]="['/' + item.media_type, item.tmdb_id]">
+                <img [src]="movieService.getPosterUrl(item.poster_path, 'w154')" [alt]="item.title" loading="lazy" />
+            </a>
+            <div class="item-card__info">
+                <a [routerLink]="['/' + item.media_type, item.tmdb_id]">
+                    <h3>{{ item.title }}</h3>
+                </a>
+                <span class="item-card__type">{{ item.media_type === 'movie' ? 'Película' : 'Serie' }}</span>
+            </div>
+            <button class="btn btn-icon" (click)="removeItem(item.id)">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        } @empty {
+        <p class="empty-message">
+            Esta lista está vacía. Busca películas y añádelas desde su página de detalle.
+        </p>
+        }
+    </div>
+</div>
+} @else {
+<div class="loading container">
+    <p>Cargando...</p>
+</div>
+}

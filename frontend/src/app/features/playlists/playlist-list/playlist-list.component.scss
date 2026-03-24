@@ -1,0 +1,91 @@
+.playlists-page {
+    padding: 32px 24px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+
+    h1 {
+        font-size: 28px;
+    }
+}
+
+.create-form {
+    padding: 24px;
+    margin-bottom: 24px;
+
+    .form-row {
+        display: flex;
+        gap: 16px;
+        align-items: end;
+    }
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding-bottom: 16px;
+}
+
+.playlists-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.playlist-card {
+    padding: 24px;
+    text-decoration: none;
+    color: inherit;
+    position: relative;
+
+    &__type {
+        font-size: 11px;
+        text-transform: uppercase;
+        color: var(--primary);
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+    }
+
+    &__desc {
+        font-size: 14px;
+        color: var(--text-secondary);
+        margin-bottom: 12px;
+    }
+
+    &__meta {
+        display: flex;
+        gap: 12px;
+        font-size: 13px;
+        color: var(--text-muted);
+    }
+
+    &__public {
+        color: var(--success);
+    }
+
+    .delete-btn {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+    }
+}
+
+.empty-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--text-muted);
+    padding: 60px;
+}
